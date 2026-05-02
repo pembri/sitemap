@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span>Sitemap-Generator</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Better Indexing<br>Starts Here</h1>
+        
+        <div class="input-group">
+            <input type="url" id="domainInput" placeholder="Your Website Domain (e.g., https://example.com)" required>
+            <button id="generateBtn">Generate Sitemap</button>
+        </div>
+
+        <div class="features-row">
+            <div class="feature">
+                <span class="highlight">Free</span> tool
+            </div>
+            <div class="feature">
+                <span class="highlight">No</span> Registration
+            </div>
+            <div class="feature">
+                <span class="highlight">Fast</span> XML Output
+            </div>
+        </div>
+
+        <div id="resultsArea" class="results-card hidden">
+            <h3>Generation Results</h3>
+            <p id="statusMessage">Scanning website...</p>
+            
+            <div class="url-list-container">
+                <ul id="urlList"></ul>
+            </div>
+            
+            <button id="downloadBtn" class="hidden">Download XML Sitemap</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
