@@ -25,18 +25,18 @@ document.addEventListener('DOMContentLoaded', () => {
         urlList.innerHTML = '';
         resultsArea.classList.remove('hidden');
         downloadBtn.classList.add('hidden');
-        statusMessage.textContent = 'Scanning website... Please wait (this may take a moment depending on the proxy).';
+        statusMessage.textContent = 'Scanning website... Please wait.';
         generateBtn.disabled = true;
 
         try {
-            // Using AllOrigins as a free CORS proxy
-            const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+            // Menggunakan corsproxy.io sebagai alternatif yang lebih tangguh
+            const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
             const response = await fetch(proxyUrl);
             
             if (!response.ok) throw new Error('Network response was not ok');
             
-            const data = await response.json();
-            const htmlContent = data.contents;
+            // corsproxy.io mengembalikan teks HTML mentah langsung
+            const htmlContent = await response.text();
 
             if (!htmlContent) {
                 throw new Error('No content retrieved from the website.');
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error('Error fetching URL:', error);
-            statusMessage.textContent = 'Error scanning website. The site might be blocking the proxy or is unreachable.';
+            statusMessage.textContent = 'Error scanning website. The site might be protected by Cloudflare or blocking the proxy.';
         } finally {
             generateBtn.disabled = false;
         }
